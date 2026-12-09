@@ -37,7 +37,10 @@ jobs:
       - name: Run test with coverage gate
         run: |
           pytest --cov=calculator --cov-report=term-missing --cov-fail-under=80
-
+      - name: Build and run tests in Docker
+        run: |
+          docker build -t calculator-ci .
+          docker run --rm calculator-ci
   deploy:
     needs: test
     runs-on: ubuntu-latest
