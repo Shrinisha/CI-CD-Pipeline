@@ -40,7 +40,7 @@ jobs:
       - name: Build and run tests in Docker
         run: |
           docker build -t calculator-ci .
-          docker run --rm calculator-ci
+          docker run --rm calculator-ci pytest --html=report.html --self-contained-html --cov=calculator --cov-report=term-missing --cov-fail-under=80
   deploy:
     needs: test
     runs-on: ubuntu-latest
