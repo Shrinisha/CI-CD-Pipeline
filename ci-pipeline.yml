@@ -41,6 +41,16 @@ jobs:
         run: |
           docker build -t calculator-ci .
           docker run --rm calculator-ci pytest --html=report.html --self-contained-html --cov=calculator --cov-report=term-missing --cov-fail-under=80
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build and cache Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
   deploy:
     needs: test
     runs-on: ubuntu-latest
