@@ -50,6 +50,14 @@ jobs:
           load: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      
+      - name: Run pytest inside Docker and export report
+        run: |
+          mkdir -p docker-reports
+          docker run --rm \
+            -v "${{ github.workspace }}/docker-reports:/app/reports" \
+            calculator-ci \
+            pytest --html=/app/reports/report.html --self-contained-html --cov=calculator --cov-report=term-missing --cov-fail-under=80
 
   deploy:
     needs: test
